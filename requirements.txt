@@ -1,6 +1,6 @@
 textdistance
 natsort
-numpy
+numpy<2
 scipy
 matplotlib
 # cpu version: nnutils-pytorch
@@ -11,3 +11,6 @@ torchvision>=0.14,<0.15
 torchaudio>=0.13,<0.14
 jsonargparse[signatures]==4.7
 dataclasses; python_version < '3.7'
+Pillow<10
+opencv-python-headless==4.11.0.86
+imutils
