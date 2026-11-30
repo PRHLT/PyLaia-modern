@@ -1,0 +1,41 @@
+# Input images, alphabet, and ground-truth transcripts.
+img_dirs: [lines-bw_training]
+syms: EXP/symb.txt
+tr_txt_table: tr.txt
+va_txt_table: va.txt
+# Must match the model name and folder used for model creation.
+common:
+  model_filename: m7
+  train_path: EXP/
+  monitor: va_cer  
+  experiment_dirname: experiment
+logging:
+  filepath: train.log
+  level: INFO
+  to_stderr_level: INFO
+  overwrite: true
+optimizer:
+  learning_rate: 0.0001
+  name: RMSProp
+data:
+  batch_size: 16
+  color_mode: L
+train:  
+  early_stopping_patience: 100
+  delimiters: ['{space}']
+  augment_training: true
+  hard_negative_mining: false
+trainer:  
+  max_epochs: 500 # Maximum number of passes through the training data.
+  accelerator: null 
+  gpus: 1 # Use 1 for GPU training, or 0 to train on the CPU.
+  weights_summary: full
+  reload_dataloaders_every_epoch: false
+scheduler:
+  active: true
+  name: reduce_on_plateau
+  monitor: va_cer
+  patience: 20
+  factor: 0.1
+  min_lr: 1.0e-06
+

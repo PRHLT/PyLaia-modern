@@ -1,0 +1,26 @@
+# Change these paths only if your line images or alphabet are stored elsewhere.
+img_dirs: [lines-bw_training]
+img_list: null # Set automatically by scripts/pylaia/decode_model_pylaia.sh from its partition argument. Do not edit.
+syms: EXP/symb.txt
+# Model name and folder must match those used for creation and training.
+common:
+  model_filename: m7
+  train_path: EXP/
+  monitor: va_cer    
+  checkpoint: null # Leave null to select the checkpoint with the lowest validation character error.
+  experiment_dirname: experiment
+# Keep the logging and decoding output settings unchanged.
+logging:
+  filepath: cm-crnn.log
+  level: INFO
+  to_stderr_level: INFO
+  overwrite: true
+data:
+  batch_size: 16
+  color_mode: L
+trainer:  
+  gpus: 1 # Use 1 for GPU decoding, or 0 for CPU decoding.
+decode:
+  include_img_ids: true
+  separator: " "
+  use_symbols: true

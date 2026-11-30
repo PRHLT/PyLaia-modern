@@ -1,0 +1,27 @@
+# Change this path only if your line images are stored elsewhere.
+img_dirs: [lines-bw_training]
+img_list: null # Set automatically by scripts/pylaia/netout_model_pylaia.sh. Do not edit.
+# Model name and folder must match those used for creation and training.
+common:
+  model_filename: m7
+  train_path: EXP/
+  monitor: va_cer  
+  checkpoint: null # Leave null to select the checkpoint with the lowest validation character error.
+  experiment_dirname: experiment
+# Keep the logging, output transform, and image settings unchanged.
+logging:
+  filepath: cm-crnn.log
+  level: INFO
+  to_stderr_level: INFO
+  overwrite: true
+netout:
+  output_transform: log_softmax
+  # Set automatically from the partition name, e.g. test.lst -> test.ark.
+  # Saved inside the model's experiment folder. Do not edit.
+  matrix: null
+data:
+  batch_size: 16
+  color_mode: L
+trainer:  
+  gpus: 1 # Use 1 for GPU export, or 0 for CPU export.
+
